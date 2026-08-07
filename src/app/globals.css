@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+/*
+  Unlayered on purpose: Tailwind's own rules (base, components, utilities)
+  are all registered inside `@layer`, which per the CSS cascade-layers spec
+  always loses to unlayered rules — regardless of source order or the
+  specificity of whatever utility classes end up alongside .theme-light /
+  .theme-dark on an element. That guarantees these always win.
+*/
+.theme-light {
+  --background: #f4f5f7;
+  --surface: #ffffff;
+  --foreground: #0f1012;
+  --muted: #5a606c;
+  --border: #e2e5ec;
+  --accent: #00f0ff;
+}
+
+.theme-dark {
+  --background: #0f1012;
+  --surface: #1b1d22;
+  --foreground: #f3f4f6;
+  --muted: #8a8f99;
+  --border: #2a2d35;
+  --accent: #ff3300;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-white: #fdfdfd;
+  --color-black: #111111;
+
+  --font-heading: var(--font-bodoni-moda);
+  --font-body: var(--font-space-grotesk);
+  --font-sans: var(--font-body);
+
+  /* Almost full-screen display type, for hero backdrops */
+  --text-backdrop: clamp(3.5rem, 2rem + 10vw, 10rem);
+  --text-backdrop--line-height: 1;
+
+  --text-xl: clamp(2.25rem, 1.5rem + 5vw, 4.5rem);
+  --text-xl--line-height: 1.05;
+
+  --text-heading: clamp(1.875rem, 1.4rem + 3vw, 3rem);
+  --text-heading--line-height: 1.15;
+
+  --text-subheading: clamp(1.5rem, 1.2rem + 2vw, 2.125rem);
+  --text-subheading--line-height: 1.25;
+
+  --text-subtitle: clamp(1.25rem, 1.1rem + 1vw, 1.5rem);
+  --text-subtitle--line-height: 1.35;
+
+  --text-body: clamp(1rem, 0.95rem + 0.3vw, 1.0625rem);
+  --text-body--line-height: 1.6;
+
+  --text-xs: clamp(0.8125rem, 0.78rem + 0.2vw, 0.875rem);
+  --text-xs--line-height: 1.5;
+
+  /* Tiny — notes, disclaimers, fine print */
+  --text-notes: 0.75rem;
+  --text-notes--line-height: 1.4;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+}
