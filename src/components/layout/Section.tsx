@@ -23,10 +23,10 @@ export default function Section({
   return (
     <section
       id={id}
-      className={`theme-${theme} w-full scroll-mt-20 bg-background px-6 py-24 text-foreground sm:px-16 ${backdrop ? "relative overflow-hidden" : ""} ${className}`}
+      className={`theme-${theme} ${backdrop ? "relative overflow-hidden" : ""} ${className}`}
     >
       {backdrop && <Backdrop text={backdrop} />}
-      <div className="mx-auto w-full max-w-3xl">
+      <div className="mx-auto w-full">
         {eyebrow && (
           <p className="mb-3 text-xs font-medium uppercase tracking-widest text-muted">
             {eyebrow}

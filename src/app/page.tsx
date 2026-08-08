@@ -9,13 +9,13 @@ import LearnMore from "@/components/sections/LearnMore";
 export default function Home() {
   return (
     <div className="flex flex-1 flex-col bg-background text-foreground">
-      <Hero />
+      {/* <Hero /> */}
       <Overview />
-      <Engineering theme="dark"/>
+      {/* <Engineering theme="dark"/>
       <Research />
       <Photography />
       <Info />
-      <LearnMore />
+      <LearnMore /> */}
     </div>
   );
 }
